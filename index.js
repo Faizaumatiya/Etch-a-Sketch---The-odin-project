@@ -1,0 +1,56 @@
+const body = document.querySelector("body");
+
+const buttonGrid = document.createElement("button");
+buttonGrid.textContent = "Grid Size";
+buttonGrid.style.color = "Black";
+buttonGrid.style.fontSize = "20px";
+body.appendChild(buttonGrid);
+
+const gridDiv = document.createElement("div");
+gridDiv.classList.add("grid-container");
+body.appendChild(gridDiv);
+
+createDivs(16);
+
+gridDiv.addEventListener("mouseover", (event) => {
+  event.target.style.backgroundColor = "orange";
+});
+
+buttonGrid.addEventListener("click", () => {
+  let resp = Number(prompt("Change the grid size to: ", "eg: 64"));
+  console.log(resp);
+
+  if (resp === 0) {
+    alert("size can't be 0");
+  } else if (resp > 0 && resp <= 100) {
+    console.log(resp);
+    //fucntion for grid generation
+    createGrid(resp);
+  } else if (resp > 100) {
+    alert("Max is 100");
+  } else {
+    alert("Invalid response");
+  }
+});
+
+function createGrid(size) {
+  const div = document.querySelectorAll(".items");
+  for (let j = 0; j < div.length; j++) {
+    div[j].remove();
+  }
+
+  createDivs(size);
+}
+
+function createDivs(gridSize) {
+  let boxSize = 960 / gridSize;
+  let numOfDivs = gridSize * gridSize;
+
+  for (let i = 1; i <= numOfDivs; i++) {
+    const newDiv = document.createElement("div");
+    newDiv.classList.add("items", i);
+    newDiv.style.height = `${boxSize}px`;
+    newDiv.style.width = `${boxSize}px`;
+    gridDiv.appendChild(newDiv);
+  }
+}
