@@ -6,6 +6,27 @@ buttonGrid.style.color = "Black";
 buttonGrid.style.fontSize = "20px";
 body.appendChild(buttonGrid);
 
+function createDivs(gridSize) {
+  let boxSize = 960 / gridSize;
+  let numOfDivs = gridSize * gridSize;
+
+  for (let i = 1; i <= numOfDivs; i++) {
+    const newDiv = document.createElement("div");
+    newDiv.classList.add("items", i);
+    newDiv.style.height = `${boxSize}px`;
+    newDiv.style.width = `${boxSize}px`;
+    gridDiv.appendChild(newDiv);
+  }
+}
+let opacityCounter = 0;
+function createRandomRgb() {
+  const r = Math.floor(Math.random() * 256);
+  const g = Math.floor(Math.random() * 256);
+  const b = Math.floor(Math.random() * 256);
+  opacityCounter = opacityCounter + 0.1;
+  return `rgba(${r}, ${g}, ${b}, ${opacityCounter})`;
+}
+
 const gridDiv = document.createElement("div");
 gridDiv.classList.add("grid-container");
 body.appendChild(gridDiv);
@@ -13,7 +34,7 @@ body.appendChild(gridDiv);
 createDivs(16);
 
 gridDiv.addEventListener("mouseover", (event) => {
-  event.target.style.backgroundColor = "orange";
+  event.target.style.backgroundColor = createRandomRgb();
 });
 
 buttonGrid.addEventListener("click", () => {
@@ -40,17 +61,4 @@ function createGrid(size) {
   }
 
   createDivs(size);
-}
-
-function createDivs(gridSize) {
-  let boxSize = 960 / gridSize;
-  let numOfDivs = gridSize * gridSize;
-
-  for (let i = 1; i <= numOfDivs; i++) {
-    const newDiv = document.createElement("div");
-    newDiv.classList.add("items", i);
-    newDiv.style.height = `${boxSize}px`;
-    newDiv.style.width = `${boxSize}px`;
-    gridDiv.appendChild(newDiv);
-  }
 }
